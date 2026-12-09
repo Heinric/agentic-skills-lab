@@ -1,0 +1,31 @@
+[project]
+name = "agentic-skills-lab"
+version = "0.1.0"
+description = "A study lab for the OWASP Agentic Skills Top 10: each risk has an attack scenario you can run against a simulated agent, once without the control and once with it."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7", "pyyaml>=6.0.2", "cryptography>=46"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+skillslab = "skillslab.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skillslab = ["skills/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
